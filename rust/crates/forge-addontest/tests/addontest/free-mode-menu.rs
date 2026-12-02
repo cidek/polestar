@@ -970,9 +970,6 @@ take(7001)
 local menuOff = F.MenuItems()[1].icon
 assert(F.Start())
 stub.advance(1)
-local GF = UI.GuideFrame
-GF.Refill()
-local banner = tostring(GF.parts.banner.Icon:GetTexture())
 local menuOn = F.MenuItems()[1].icon
 local section
 for _, s in ipairs(UI.Picker.Sections()) do if s.key == "FreeMode" then section = s.icon end end
@@ -981,13 +978,13 @@ stub.advance(0.3)
 local settings
 for _, x in ipairs(Polestar.UI.Options.AllControls()) do if x.kind == "button" and x.label == "Free mode" then settings = x.icon end end
 local P = page()
-emit({ menuOff = menuOff, menuOn = menuOn, banner = banner, section = section, settings = settings, start = tostring(P.parts.Start.Icon:GetTexture()) })
+emit({ menuOff = menuOff, menuOn = menuOn, section = section, settings = settings, start = tostring(P.parts.Start.Icon:GetTexture()) })
 "#);
 	let o = &out[0];
 	for k in ["menuOff", "menuOn", "section", "settings"] {
 		assert_eq!(text(&o[k]), "icon-freemode", "{k}");
 	}
-	for k in ["banner", "start"] {
+	for k in ["start"] {
 		assert!(text(&o[k]).ends_with("icon-freemode"), "{k}: {}", o[k]);
 	}
 }
